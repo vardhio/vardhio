@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --color-teal: #0f6f68;
+  --color-deep: #073b37;
+  --color-marigold: #f5a524;
+  --color-ink: #10272a;
+  --color-muted: #4d6264;
+  --color-mist: #f1f6f5;
+  --color-line: #dbe7e5;
+  --color-tint: #e3f0ee;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--font-sans); color: var(--color-ink); background: #fff; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { color: var(--color-deep); text-wrap: balance; }
+  section[id] { scroll-margin-top: 4.5rem; }
+  :focus-visible { outline: 3px solid var(--color-marigold); outline-offset: 2px; }
+}
+
+@layer components {
+  .wrap { width: 100%; max-width: 75rem; margin-inline: auto; padding-inline: 1.25rem; }
+  .h2 { font-size: clamp(1.85rem, 3.6vw, 2.85rem); line-height: 1.12; font-weight: 800; letter-spacing: -0.025em; }
+  .lead { font-size: 1.075rem; line-height: 1.7; color: var(--color-muted); max-width: 38rem; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; padding: 0.7rem 1.5rem; border-radius: 999px; font-weight: 700; font-size: 0.95rem; white-space: nowrap; transition: background-color .15s, border-color .15s; cursor: pointer; }
+  .btn-primary { background: var(--color-teal); color: #fff; }
+  .btn-primary:hover { background: var(--color-deep); }
+  .btn-ghost { border: 1.5px solid var(--color-line); color: var(--color-deep); background: #fff; }
+  .btn-ghost:hover { border-color: var(--color-teal); }
+  .btn-gold { background: var(--color-marigold); color: var(--color-deep); }
+  .btn-gold:hover { background: #ffbb4d; }
+  .field { width: 100%; border: 1.5px solid var(--color-line); border-radius: 0.75rem; padding: 0.75rem 0.9rem; background: #fff; color: var(--color-ink); font-size: 1rem; }
+  .field:focus { border-color: var(--color-teal); }
+  .field[aria-invalid="true"] { border-color: #b42318; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+.pane-in { animation: pane-in .3s ease-out; }
+@keyframes pane-in { from { opacity: 0; transform: translateY(6px); } }
+
+/* Page load: the hero rises in once. */
+.load-in { animation: load-in .8s cubic-bezier(.2,.7,.2,1) both; }
+.load-in-late { animation: load-in .9s cubic-bezier(.2,.7,.2,1) .2s both; }
+@keyframes load-in { from { opacity: 0; transform: translateY(18px); } }
+
+/* Scroll: blocks fade in and out. Classes are added by useReveal. */
+.reveal { transition: opacity .6s ease, transform .6s ease; }
+.reveal.out { opacity: 0; transform: translateY(22px); }
+.reveal:focus-within { opacity: 1; transform: none; }
+
+/* Marigold moving through the growth rings. */
+.flow-arc { stroke-dasharray: 16 84; animation: flow-arc 5s linear infinite; }
+@keyframes flow-arc { to { stroke-dashoffset: -100; } }
+.flow-dot { transform-box: view-box; transform-origin: 50px 64px; animation: spin 5s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .flow-arc { display: none; } }
+@media print { .reveal.out { opacity: 1; transform: none; } }
