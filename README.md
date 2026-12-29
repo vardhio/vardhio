@@ -25,8 +25,12 @@ Each form POSTs JSON (`form`, field values, `consent`, `submittedAt`) to its end
 Without an endpoint it tells the visitor nothing was sent.
 
 ## Deploying
-Upload `dist/`. Vercel uses `vercel.json`; Netlify and Cloudflare Pages serve clean URLs and `_headers`;
+Upload the pre-rendered HTML. Vercel uses `vercel.json`; Netlify and Cloudflare Pages serve clean URLs and `_headers`;
 Apache uses the included `.htaccess`. For nginx:
 
     location / { try_files $uri $uri.html $uri/index.html =404; }
     error_page 404 /404.html;
+
+Cloudflare Workers uses the committed `wrangler.jsonc` and `@cloudflare/vite-plugin`.
+`npm run build` writes the static pages, then `npx wrangler deploy` publishes them.
+Keep `wrangler.jsonc` in the repo so Cloudflare does not auto-configure and rewrite the build.

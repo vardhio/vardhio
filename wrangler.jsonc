@@ -1,0 +1,11 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "vardhio",
+  // Today's date. Keep this current when you next change the Worker config.
+  "compatibility_date": "2026-12-29",
+  "assets": {
+    // Pre-rendered HTML files live in the Vite client output. Unknown URLs get 404.html.
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}
